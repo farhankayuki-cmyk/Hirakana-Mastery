@@ -308,6 +308,15 @@ button.primary{background:linear-gradient(135deg,#2f80ff,#1448b8);border-color:#
 .hd-fs small{font-size:.58rem;color:#6a7b90;font-weight:700}
 .hd-fs.on{border-color:var(--blue);background:#e8f1fb}
 .hd-fnote{font-size:.78rem;color:#6b4a00;background:#fff8e6;border-radius:10px;padding:6px 10px;margin:8px 0 0;line-height:1.5}
+/* ===== Latihan Ujian JLPT (tautan referensi luar) ===== */
+.gamelink.jlptlink{background:linear-gradient(135deg,#b4232f,#7d1520);box-shadow:0 6px 16px #b4232f44;border:0;font:inherit;font-weight:800;font-size:.95rem;color:#fff;margin:10px 0 0 6px;cursor:pointer}
+.jlpt{display:flex;align-items:center;gap:12px;margin:8px 0;padding:14px;border-radius:16px;background:#fff;border:2px solid #e3ebf7;text-decoration:none;color:var(--ink);box-shadow:0 6px 16px #102b5012}
+.jlpt:hover,.jlpt:focus-visible{border-color:var(--blue);outline:none}
+.jlpt>b{flex:none;width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:var(--navy);color:#fff;font-size:1.15rem}
+.jlpt .mid{flex:1;line-height:1.45}
+.jlpt strong{display:block;color:var(--navy)}
+.jlpt small{font-size:.78rem;color:#52657b}
+.jlpt i{font-style:normal;font-size:1.2rem;color:var(--blue)}
 </style>
 </head>
 <body>
@@ -317,6 +326,7 @@ button.primary{background:linear-gradient(135deg,#2f80ff,#1448b8);border-color:#
 <h1>HiraKana Mastery Kayuki</h1>
 <p class="sub">Lancar baca hiragana dan katakana. Belajar pakai kartu, lalu uji cara bacamu. Semangat! 🌸</p>
 <a class="gamelink" href="petualangan.html">🎮 Petualangan Kayuki <b>BARU</b></a>
+<button type="button" class="gamelink jlptlink" id="btnJlpt">📚 Latihan Ujian JLPT</button>
 </header>
 
 <div class="tabs" id="tabs">
@@ -402,6 +412,23 @@ button.primary{background:linear-gradient(135deg,#2f80ff,#1448b8);border-color:#
 </div>
 <div id="hvSoon" class="hsoon" hidden>🈂️ <b>Katakana:</b> latihan dan ujiannya menyusul setelah hiragana tuntas. Sekarang kamu sudah bisa lihat bentuk, cara ingat, suara, dan urutan menulis katakana di sini. Ingat pasangan yang sering ketuker: シ ツ ン ソ.</div>
 <p class="hcredit">Data urutan goresan dari <a href="https://kanjivg.tagaini.net" target="_blank" rel="noopener">KanjiVG</a>, hak cipta &copy; Ulrich Apel, lisensi CC BY-SA 3.0. Urutan menulis ini buat referensi, nggak diujikan.</p>
+</div>
+</section>
+
+<!-- ================= LATIHAN JLPT ================= -->
+<section id="viewJlpt" hidden>
+<div class="panel">
+<h2>Latihan Ujian JLPT</h2>
+<p class="tipx center">Pilih level. Latihan terbuka di situs <b>Nihonez</b> (tab baru). Baru lancar kana? Mulai dari <b>N5</b>.</p>
+<div id="jlptOff" class="hsoon" hidden>📴 Kamu sedang offline. Latihan JLPT butuh internet.</div>
+<a class="jlpt" href="https://nihonez.com/jlpt-n5-test/" target="_blank" rel="noopener noreferrer"><b>N5</b><span class="mid"><strong>Pemula</strong><small>Kosakata dan kalimat dasar sehari-hari · lulus 80/180</small></span><i aria-hidden="true">↗</i></a>
+<a class="jlpt" href="https://nihonez.com/jlpt-n4-test/" target="_blank" rel="noopener noreferrer"><b>N4</b><span class="mid"><strong>Dasar</strong><small>Percakapan dasar · lulus 90/180</small></span><i aria-hidden="true">↗</i></a>
+<a class="jlpt" href="https://nihonez.com/jlpt-n3-test/" target="_blank" rel="noopener noreferrer"><b>N3</b><span class="mid"><strong>Menengah</strong><small>Percakapan sehari-hari yang lebih luas · lulus 95/180</small></span><i aria-hidden="true">↗</i></a>
+<a class="jlpt" href="https://nihonez.com/jlpt-n2-test/" target="_blank" rel="noopener noreferrer"><b>N2</b><span class="mid"><strong>Menengah atas</strong><small>Bahasa kerja dan media · lulus 90/180</small></span><i aria-hidden="true">↗</i></a>
+<a class="jlpt" href="https://nihonez.com/jlpt-n1-test/" target="_blank" rel="noopener noreferrer"><b>N1</b><span class="mid"><strong>Mahir</strong><small>Pemahaman tingkat tinggi · lulus 100/180</small></span><i aria-hidden="true">↗</i></a>
+<div class="hsoon">💡 Situsnya berbahasa Inggris dan sebagian paket berlabel Premium. Pilih paket berlabel <b>Free</b>. Nilai di sana tidak masuk ke tab Progres.</div>
+<p class="hcredit">Soal dan materi latihan milik <a href="https://nihonez.com/jlpt-test/" target="_blank" rel="noopener noreferrer">Nihonez</a>. Kayuki hanya menautkan sebagai referensi dan tidak berafiliasi dengan Nihonez maupun penyelenggara JLPT.</p>
+<div class="nav"><button id="jlptBack">← Kembali ke Kartu</button></div>
 </div>
 </section>
 
@@ -685,7 +712,7 @@ $('optAuto').onclick=()=>{S.auto=!S.auto;saveS();paintOpts();ctx()};
 paintOpts();
 
 /* ===== navigasi layar ===== */
-const VIEWS=['viewCards','viewHuruf','viewMenu','viewQuiz','viewResult','viewReport'];
+const VIEWS=['viewJlpt','viewCards','viewHuruf','viewMenu','viewQuiz','viewResult','viewReport'];
 function show(v){
  VIEWS.forEach(x=>$(x).hidden=(x!==v));
  $('tabs').hidden=(v==='viewQuiz'||v==='viewResult');
@@ -693,8 +720,11 @@ function show(v){
  $('tabHuruf').classList.toggle('on',v==='viewHuruf');
  $('tabTest').classList.toggle('on',v==='viewMenu');
  $('tabRep').classList.toggle('on',v==='viewReport');
+ $('scSeg').hidden=(v==='viewJlpt');
  window.scrollTo({top:0});
 }
+$('btnJlpt').onclick=()=>{$('jlptOff').hidden=navigator.onLine!==false;show('viewJlpt')};
+$('jlptBack').onclick=()=>openCards();
 function openCards(){refreshCardGroups();show('viewCards')}
 $('tabCards').onclick=()=>openCards();
 $('tabTest').onclick=()=>{ctx();renderMenu();show('viewMenu')};
