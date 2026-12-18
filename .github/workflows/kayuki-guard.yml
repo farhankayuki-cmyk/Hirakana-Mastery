@@ -1,0 +1,42 @@
+name: Kayuki Guard
+
+# Cek otomatis sebelum merge ke main.
+on:
+  pull_request:
+    branches: [main]
+
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Cek sintaks semua file JS (gagal jika ada yang rusak)
+        run: |
+          fail=0
+          while IFS= read -r f; do
+            node --check "$f" || { echo "::error file=$f::Sintaks JS rusak"; fail=1; }
+          done < <(git ls-files '*.js' '*.mjs')
+          exit $fail
+
+      - name: Cek file JSON valid
+        run: |
+          fail=0
+          while IFS= read -r f; do
+            node -e "JSON.parse(require('fs').readFileSync(process.argv[1],'utf8'))" "$f" || { echo "::error file=$f::JSON rusak"; fail=1; }
+          done < <(git ls-files '*.json' '*.webmanifest')
+          exit $fail
+
+      - name: Ingatkan naikkan VERSI sw.js (peringatan saja)
+        run: |
+          [ -f sw.js ] || exit 0
+          base="${{ github.event.pull_request.base.sha }}"
+          changed=$(git diff --name-only "$base"...HEAD)
+          if echo "$changed" | grep -qE '\.(html|css)$|^data/|^lib/' && ! echo "$changed" | grep -qx 'sw.js'; then
+            echo "::warning file=sw.js::Isi aplikasi berubah tapi sw.js belum dinaikkan versinya. HP pengguna bisa tetap memakai versi lama."
+          fi
