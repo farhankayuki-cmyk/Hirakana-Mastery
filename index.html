@@ -317,6 +317,25 @@ button.primary{background:linear-gradient(135deg,#2f80ff,#1448b8);border-color:#
 .jlpt strong{display:block;color:var(--navy)}
 .jlpt small{font-size:.78rem;color:#52657b}
 .jlpt i{font-style:normal;font-size:1.2rem;color:var(--blue)}
+
+#todayBox{display:flex;gap:10px;align-items:center;background:#fff;color:#1e2a44;border:2px solid #9cc4f2;border-radius:16px;padding:10px;margin:8px 0}
+#todayBox[hidden]{display:none}
+#todayBox img{width:62px;height:auto;flex:none}
+#todayBox .mid{flex:1;min-width:0;font-size:.85rem}
+#todayBox .bar{height:10px;background:#e8eef7;border-radius:9px;overflow:hidden;margin:5px 0}
+#todayBox .bar i{display:block;height:100%;background:#f2b134}
+#todayBox .row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+#todayBox button{font-size:.8rem;padding:5px 10px;min-height:32px}
+#todayBox button.on{background:#1e3a6e;color:#fff}
+#yukiPop{position:fixed;right:8px;top:8px;z-index:60;display:flex;gap:4px;align-items:center;pointer-events:none}
+#yukiPop[hidden]{display:none}
+#yukiPop b{background:#fff;color:#1e2a44;border:2px solid #9cc4f2;border-radius:14px;padding:5px 10px;font-size:.82rem;max-width:170px}
+#yukiPop img{width:64px;height:64px;object-fit:cover;object-position:top;border-radius:50%;background:#fff;border:2px solid #9cc4f2}
+#yukiPop.ok img,#yukiPop.done img{animation:yHop .5s ease 2}
+#yukiPop.bad img{animation:yShake .4s ease 2}
+@keyframes yHop{50%{transform:translateY(-12px) scale(1.08)}}
+@keyframes yShake{25%{transform:rotate(-9deg)}75%{transform:rotate(9deg)}}
+@media (prefers-reduced-motion:reduce){#yukiPop img{animation:none!important}}
 </style>
 </head>
 <body>
@@ -581,6 +600,7 @@ function diffUnits(a,b){
  return d.length?d:ua;
 }
 function memUpdate(card,ok,o){
+ dueUpdate(card,ok);
  if(card.sentence){const W=MEM.w[card.jp]||(MEM.w[card.jp]={w:0,c:0,t:0});ok?W.c++:(W.w++,W.t=Date.now());memSave();return}
  const now=Date.now(),W=MEM.w[card.jp]||(MEM.w[card.jp]={w:0,c:0,t:0});
  if(ok){W.c++;toks(card.jp).forEach(u=>{(MEM.u[u]||(MEM.u[u]={w:0,c:0,t:0})).c++})}
@@ -721,6 +741,7 @@ function show(v){
  $('tabTest').classList.toggle('on',v==='viewMenu');
  $('tabRep').classList.toggle('on',v==='viewReport');
  $('scSeg').hidden=(v==='viewJlpt');
+ if($('todayBox')){$('todayBox').hidden=!['viewCards','viewHuruf','viewMenu'].includes(v);paintToday()}
  window.scrollTo({top:0});
 }
 $('btnJlpt').onclick=()=>{$('jlptOff').hidden=navigator.onLine!==false;show('viewJlpt')};
@@ -804,6 +825,7 @@ const LV={
  ken:{name:'Ujian Kenaikan'},
  huruf:{name:'Kilat Huruf'},
  penguat:{name:'Latihan Penguat'},
+ ulang:{name:'Ulangan Hari Ini'},
  peta:{name:'Peta Huruf'},
  kal:{name:'Kalimat は を へ'},
  tempat:{name:'Tes Penempatan'}
@@ -1210,6 +1232,9 @@ function startTest(level,opt){
   items=buildPeta();n=items.length;grp='peta';dm=HV.mode==='h2m'?'h2m':'m2h';
  }else if(level==='penguat'){
   items=buildPenguat();n=items.length;grp='pen';
+ }else if(level==='ulang'){
+  items=shuffleArr(dueList()).slice(0,20);n=items.length;grp='pen';dm='mix';
+  if(!n){toast('Ulangan hari ini sudah beres 🎉');return}
  }else if(level==='tempat'){
   items=opt.items;n=items.length;grp=opt.grp;dm='mix';
  }else if(level==='kal'){
@@ -1223,7 +1248,7 @@ function startTest(level,opt){
  Q.dirs=shuffleArr(Q.items.map((_,i)=>i%2===0?'h2m':'m2h'));
  Q.combo=0;$('combo').hidden=true;
  Q.t0=Date.now();Q.errs={};Q.pairs={};Q.timedOut=0;Q.timerId=null;Q.lastTick=0;
- Q.timeLimit=(dm==='mix'&&timePick>0&&level!=='ken'&&level!=='tempat')?timePick*n:0;
+ Q.timeLimit=(dm==='mix'&&timePick>0&&level!=='ken'&&level!=='tempat'&&level!=='ulang')?timePick*n:0;
  $('qTimer').hidden=true;
  show('viewQuiz');
  nextQuestion();
@@ -1301,6 +1326,7 @@ function answer(i){
   else if(k===i)b.classList.add('bad');
  });
  ok?sfx.ok():sfx.bad();
+ yuki(ok?pick(['Sugoi!','Yatta!','Ii ne!']):pick(['Ganbatte!','Pelan-pelan, bisa kok']),ok?'ok':'bad');
  memUpdate(card,ok,Q.opts[i]);
  Q.combo=ok?(Q.combo||0)+1:0;paintCombo();
  let fb='';
@@ -2627,6 +2653,47 @@ HV.sc=SC;if(SC==='k')HV.sel=new Set(ROWS.dasar[0].cells.filter(Boolean));
 paintSc();
 refreshCardGroups();
 paintStreak();
+
+/* =====================================================================
+   ULANGAN HARI INI (1, 3, 7 hari), TARGET HARIAN, YUKI SENSEI
+   ===================================================================== */
+const DUE_JEDA=[1,3,7];
+function dueUpdate(card,ok){
+ if(card.sentence)return;
+ MEM.due=MEM.due||{};
+ const t=ymd(),e=MEM.due[card.jp];
+ if(!ok)MEM.due[card.jp]={c:card,lv:0,due:ymdAdd(t,DUE_JEDA[0])};
+ else if(e&&e.due<=t){e.lv++;if(e.lv>=DUE_JEDA.length)delete MEM.due[card.jp];else e.due=ymdAdd(t,DUE_JEDA[e.lv])}
+}
+function dueList(){const t=ymd();return Object.values(MEM.due||{}).filter(e=>e.due<=t&&isK(e.c.jp)===(SC==='k')).map(e=>e.c)}
+S.goal=[5,10,20].includes(S.goal)?S.goal:10;
+function menit(){const t=ymd();if(!S.mnt||S.mnt.d!==t)S.mnt={d:t,sec:0,done:false};return S.mnt}
+function paintToday(){
+ const box=$('todayBox');if(!box||box.hidden)return;
+ const m=menit(),pct=Math.min(100,Math.round(m.sec/(S.goal*60)*100)),n=dueList().length;
+ box.innerHTML=`<img src="icons/yuki-${m.done?2:1}.webp" alt="Yuki Sensei"><div class="mid"><b>${m.done?'Target hari ini tercapai 🎉':`Target hari ini: ${Math.floor(m.sec/60)} / ${S.goal} menit`}</b><div class="bar"><i style="width:${pct}%"></i></div><div class="row">${[5,10,20].map(g=>`<button data-g="${g}" class="${g===S.goal?'on':''}">${g} mnt</button>`).join('')}<button id="btnUlang"${n?'':' disabled'}>${n?`🔁 Ulangan Hari Ini (${Math.min(n,20)})`:'🔁 Belum ada ulangan'}</button></div></div>`;
+ box.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{S.goal=Number(b.dataset.g);const x=menit();x.done=x.sec>=S.goal*60;saveS();paintToday()});
+ $('btnUlang').onclick=()=>startTest('ulang');
+}
+let yukiT;
+function yuki(msg,mood){
+ const p=$('yukiPop');if(!p)return;
+ p.hidden=true;p.className=mood;void p.offsetWidth;
+ p.innerHTML=`<b>${msg}</b><img src="icons/yuki-${mood==='bad'?1:2}.webp" alt="">`;p.hidden=false;
+ clearTimeout(yukiT);yukiT=setTimeout(()=>p.hidden=true,mood==='done'?3500:1400);
+}
+/* waktu belajar hanya dihitung saat layar terbuka dan ada sentuhan dalam 1 menit terakhir */
+let lastAct=Date.now();
+['pointerdown','keydown'].forEach(ev=>document.addEventListener(ev,()=>{lastAct=Date.now()},true));
+function tickBelajar(sec){
+ if(document.hidden||Date.now()-lastAct>60000||!$('viewJlpt').hidden||!$('viewReport').hidden)return;
+ const m=menit();m.sec+=sec;
+ if(!m.done&&m.sec>=S.goal*60){m.done=true;touchDay();sfx.done();yuki('Target tercapai! Otsukaresama!','done')}
+ saveS();paintToday();
+}
+setInterval(()=>tickBelajar(5),5000);
+{const d=document.createElement('div');d.id='yukiPop';d.hidden=true;document.body.appendChild(d);
+ const b=document.createElement('div');b.id='todayBox';$('viewCards').before(b);paintToday();}
 </script>
 </body>
 </html>
