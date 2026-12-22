@@ -742,6 +742,7 @@ function show(v){
  $('tabRep').classList.toggle('on',v==='viewReport');
  $('scSeg').hidden=(v==='viewJlpt');
  if($('todayBox')){$('todayBox').hidden=!['viewCards','viewHuruf','viewMenu'].includes(v);paintToday()}
+ if(window.petPaint)petPaint();
  window.scrollTo({top:0});
 }
 $('btnJlpt').onclick=()=>{$('jlptOff').hidden=navigator.onLine!==false;show('viewJlpt')};
@@ -1326,7 +1327,7 @@ function answer(i){
   else if(k===i)b.classList.add('bad');
  });
  ok?sfx.ok():sfx.bad();
- yuki(ok?pick(['Sugoi!','Yatta!','Ii ne!']):pick(['Ganbatte!','Pelan-pelan, bisa kok']),ok?'ok':'bad');
+ yuki(ok?pick(['Sugoi!','Yatta!','Ii ne!'])+(window.petEarn&&petEarn(2)?' +2🪙':''):pick(['Ganbatte!','Pelan-pelan, bisa kok']),ok?'ok':'bad');
  memUpdate(card,ok,Q.opts[i]);
  Q.combo=ok?(Q.combo||0)+1:0;paintCombo();
  let fb='';
@@ -1401,6 +1402,7 @@ function endMain(){
  histAdd(durasi,salah.length===0);
  syncMain(durasi);
  const _sk=touchDay();
+ if(pct>=PASS&&window.petEarn)petEarn(10);
  const hero=heroOf(pct);
  let h=`<div class="hero">${hero[0]}</div><h2>Hasil ${Q.listen?'Dengar → Huruf':DIRNAME[Q.dirMode]} · ${GRP[Q.grp].short} · ${LV[Q.level].name}</h2><p class="center praise">${hero[1]}</p>
  <div class="big-result"><div class="sc">${benar} / ${total}</div><div>${pct}%</div>
@@ -2686,14 +2688,15 @@ function yuki(msg,mood){
 let lastAct=Date.now();
 ['pointerdown','keydown'].forEach(ev=>document.addEventListener(ev,()=>{lastAct=Date.now()},true));
 function tickBelajar(sec){
- if(document.hidden||Date.now()-lastAct>60000||!$('viewJlpt').hidden||!$('viewReport').hidden)return;
+ if(document.hidden||Date.now()-lastAct>60000||!$('viewJlpt').hidden||!$('viewReport').hidden||($('viewPet')&&!$('viewPet').hidden))return;
  const m=menit();m.sec+=sec;
- if(!m.done&&m.sec>=S.goal*60){m.done=true;touchDay();sfx.done();yuki('Target tercapai! Otsukaresama!','done')}
+ if(!m.done&&m.sec>=S.goal*60){m.done=true;touchDay();if(window.petEarn)petEarn(20);sfx.done();yuki('Target tercapai! Otsukaresama!','done')}
  saveS();paintToday();
 }
 setInterval(()=>tickBelajar(5),5000);
 {const d=document.createElement('div');d.id='yukiPop';d.hidden=true;document.body.appendChild(d);
  const b=document.createElement('div');b.id='todayBox';$('viewCards').before(b);paintToday();}
 </script>
+<script src="pet.js"></script>
 </body>
 </html>
