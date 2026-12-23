@@ -1,12 +1,12 @@
 /* Service worker HiraKana Mastery Kayuki.
    Ganti angka VERSI kalau mau memaksa semua perangkat mengambil file baru. */
-const VERSI = 'hirakana-v27';
+const VERSI = 'hirakana-v28';
 const INTI = [
   './', 'index.html', 'petualangan.html', 'lib/three.module.min.js', 'manifest.webmanifest',
   'fonts/gothic.woff2', 'fonts/mincho.woff2', 'fonts/kyokasho.woff2', 'fonts/tangan.woff2', 'fonts/kuas.woff2',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/k3-logo.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png',
   'icons/yuki-1.webp', 'icons/yuki-2.webp',
-  'pet.js',
+  'pet.js', 'pet3d.js', 'vendor/three.min.js',
   'kayuki-sync.js'                                /* penyambung kelas online */
 ];
 

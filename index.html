@@ -740,7 +740,7 @@ function show(v){
  $('tabHuruf').classList.toggle('on',v==='viewHuruf');
  $('tabTest').classList.toggle('on',v==='viewMenu');
  $('tabRep').classList.toggle('on',v==='viewReport');
- $('scSeg').hidden=(v==='viewJlpt');
+ $('scSeg').hidden=(v==='viewJlpt'||v==='viewPet');
  if($('todayBox')){$('todayBox').hidden=!['viewCards','viewHuruf','viewMenu'].includes(v);paintToday()}
  if(window.petPaint)petPaint();
  window.scrollTo({top:0});
