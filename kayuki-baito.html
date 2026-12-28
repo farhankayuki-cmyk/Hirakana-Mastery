@@ -82,6 +82,7 @@ body.nojoy #pad,body.nojoy #okb{display:none!important}body.noromaji .ro{display
 <div id="dlg" class="modal"><div class="panel"><h2 id="dt"></h2><p id="dp" style="margin:6px 0"></p><div class="grid" id="dg"></div><div id="db"></div></div></div>
 </div>
 <script src="lib/three.r128.min.js"></script>
+<script src="lib/kb-gfx.js"></script>
 <script>
 const $=id=>document.getElementById(id),V=(x,y,z)=>new THREE.Vector3(x,y,z),rnd=a=>a[Math.random()*a.length|0];
 const R=new THREE.WebGLRenderer({antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,2));R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;$('app').prepend(R.domElement);
@@ -89,7 +90,7 @@ const scene=new THREE.Scene();scene.background=new THREE.Color('#bfe3f5');
 const cam=new THREE.PerspectiveCamera(38,1,.1,300);
 scene.add(new THREE.HemisphereLight('#ffffff','#c9a98f',.55));
 const sun=new THREE.DirectionalLight('#fff1dc',.55);sun.position.set(6,14,8);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);Object.assign(sun.shadow.camera,{left:-12,right:12,top:12,bottom:-12});scene.add(sun);
-const mats={},M=c=>mats[c]||(mats[c]=new THREE.MeshLambertMaterial({color:c}));
+const mats={},M=c=>mats[c]||(mats[c]=FX.mat(c));
 function mesh(g,c,x,y,z,p){const m=new THREE.Mesh(g,typeof c=='string'?M(c):c);m.position.set(x,y,z);m.castShadow=m.receiveShadow=true;(p||scene).add(m);return m}
 function rbox(w,h,d,c,x,y,z,p,r=.08){r=Math.min(r,w/2.1,h/2.1,d/2.1);const s=new THREE.Shape(),W=w/2-r,H=h/2-r;s.absarc(W,H,r,0,Math.PI/2);s.absarc(-W,H,r,Math.PI/2,Math.PI);s.absarc(-W,-H,r,Math.PI,Math.PI*1.5);s.absarc(W,-H,r,Math.PI*1.5,Math.PI*2);const g=new THREE.ExtrudeGeometry(s,{depth:d-2*r,bevelEnabled:true,bevelSize:r*.6,bevelThickness:r,bevelSegments:2,curveSegments:4});g.center();return mesh(g,c,x,y,z,p)}
 const ball=(r,c,x,y,z,p)=>mesh(new THREE.SphereGeometry(r,18,14),c,x,y,z,p);
@@ -693,7 +694,7 @@ function step(dt){T+=dt;const tn=Math.tan(17*Math.PI/180);cam.fov=34;
  if(state=='play'&&!$('dlg').classList.contains('on')){left-=dt;const r=Math.max(0,left/max),b=$('bar').firstChild;b.style.width=r*100+'%';b.style.background=r>.5?'#4cae6a':r>.25?'#f2a93b':'#d7263d';
   if(left<=0){miss.push(order);sfx.bad();toast('じかんぎれ','Waktu habis: '+order.id);stop();combo=0;order.want.forEach(([k])=>note(k,1));leave(false)}}
  parts=parts.filter(o=>{o.t-=dt;o.v.y-=9*dt;o.m.position.addScaledVector(o.v,dt);o.m.rotation.x+=dt*8;if(o.t<=0)scene.remove(o.m);return o.t>0});
- R.render(scene,cam)}
+ FX.render(R,scene,cam,dt)}
 function loop(t){const dt=Math.min(.05,(t-last)/1000);last=t;step(dt);requestAnimationFrame(loop)}
 /* ===== kota hidup, waktu, musim, profil, kebutuhan, pengaturan ===== */
 SV.set=Object.assign({music:true,sfx:true,voice:true,vol:1,romaji:true,joy:true,view:'sedang',hq:true,time:'game',season:'auto',weather:'auto'},SV.set||{});
@@ -1029,4 +1030,5 @@ GUIDE.splice(GUIDE.length-1,0,['🎁 Hadiah harian','Tekan <b>🎯 Misi</b> untu
 enter('kota');state='intro';document.body.classList.remove('working');requestAnimationFrame(loop);
 window.__t={lmInfo,LM,interact,JOY,adInfo,SV,hud,bank,school,interview,koban,STOPS,SPOTS,goSpot,quest,rideTo,exam,dealer,kagu,townMap,simSchool,makeOrder:l=>{lv=l;return makeOrder(null)},step,cam,enter,begin,pickLevel,act,places,me,solve(){order.want.forEach(([k,q])=>{for(let i=0;i<q;i++)hand.push(k)});drawHand();judge(order.table)},get s(){return{state,cur,order,ok,n,TOTAL,x:me.position.x,z:me.position.z,coin:SV.coin,hand:hand.join()}}};
 </script><!-- Suara: VOICEVOX:四国めたん -->
+<script src="lib/kb-kota.js"></script>
 </body></html>
