@@ -256,7 +256,7 @@ const SPOTS={
  apaato:['アパート','Apaato-mu',-39,-25,'#cfe3ea','#2f4858',6.5],gakkou:['かゆき にほんご がっこう','Kayuki Nihongo Gakkou',-9,-25,'#fff4f0','#1557d6',10],fudosan:['ふどうさん','Agen properti',6,-25,'#ffe9b8','#8a5a3b',6.5],resto:['しょくどう','Rumah makan (kerja)',25,-25,'#f3e3c6','#5b3a2a',6.5],sushi:['かっぱ寿司','Sushi putar (kerja)',38,-25,'#f4f7f2','#1f6f5c',6.5],
  sim:['じどうしゃがっこう','Sekolah mengemudi',-39,-3,'#d6ecd2','#3b7a68',8],italia:['サイゼリヤ','Resto Italia (kerja)',-27,-3,'#fbeedc','#1f7a45',6.5],ginkou:['ぎんこう','Bank',-9,-3,'#eef1f6','#1f3a6e',7.5],konbini:['コンビニ','Konbini (kerja)',6,-3,'#fff1dc','#1557d6',6.5],drug:['ドラッグストア','Toko obat',25,-3,'#fff6c2','#e0a100',6.5],bike:['くるまや','Dealer motor & mobil',38,-3,'#ffd9c9','#d96c3d',6.5],
  kaigo:['かいご','Panti lansia',-39,20,'#d9cdea','#6b5b95',6.5],kagu:['かぐや','Toko perabot',-27,20,'#f7c9d6','#a23b5c',6.5],kouban:['こうばん','Pos polisi',25,20,'#e3ebf5','#14213d',5.5],super:['業務スーパー','Supermarket grosir',38,20,'#e4f4d8','#2e7d32',7],
- koujou:['こうじょう','Pabrik',-39,40,'#dfe3e6','#4b5563',8],jitensha:['じてんしゃや','Toko sepeda',-9,40,'#dff1f8','#2b8ca8',6.5],mise:['かしてんぽ','Tempat usahamu',60,39,'#fdf1d8','#9a6a12',8],fukuya:['KAYUKI STORE','Toko baju Kayuki',-27,-25,'#f7f3ee','#1d1416',7]};
+ koujou:['こうじょう','Pabrik',-39,40,'#dfe3e6','#4b5563',7],daigaku:['かゆき だいがく','Kayuki Daigaku',-27.3,40,'#f6efe2','#7a2230',10],jitensha:['じてんしゃや','Toko sepeda',-9,40,'#dff1f8','#2b8ca8',6.5],mise:['かしてんぽ','Tempat usahamu',60,39,'#fdf1d8','#9a6a12',8],fukuya:['KAYUKI STORE','Toko baju Kayuki',-27,-25,'#f7f3ee','#1d1416',7]};
 const SOON={},ROADZ=[-14,10,31],ROADX=[-18,16,48];
 const STOPS={s1:['アパートまえ',-33,-17,-14],s2:['がっこうまえ',-1,-17,-14],s3:['レストランがい',31.5,-17,-14],s4:['じどうしゃがっこうまえ',-33,7,10],s5:['ぎんこうまえ',-1.5,7,10],s6:['ドラッグストアまえ',31.5,7,10],s7:['かぐやまえ',-33,28,31],s8:['こうえんまえ',-1.5,28,31],s9:['スーパーまえ',31.5,28,31]};
 const npcs=[],traffic=[];let police;
@@ -298,6 +298,7 @@ function district(p,g,walker){
   [-1,1].forEach(q=>rbox(w*.22,1,.08,'#8fd0ee',x+q*w*.3,.95,z+2.02,g,.02));rbox(1.4,1.7,.1,'#3a2b28',x,.85,z+2.02,g,.02);solid(p,x,z,w+.2,4.1);
   if(key=='ginkou')[-2.9,-1.3,1.3,2.9].forEach(o=>cyl(.2,.24,h-1.2,'#fff',x+o,(h-1.2)/2,z+2.25,g));
   if(key=='gakkou'){board('ky',5,x,h+1.75,z+1.2,g);for(let i=-4;i<=4;i+=2)rbox(1.1,.9,.08,'#8fd0ee',x+i,2.7,z+2.02,g,.02);cyl(.05,.05,3,'#888',x+4.6,h+1.5,z,g);rbox(1.2,.7,.04,'#fff',x+5.2,h+2.6,z,g,.01);ball(.2,'#d7263d',x+5.2,h+2.6,z+.04,g)}
+  if(key=='daigaku'){rbox(3.2,2.6,3.4,'#f6efe2',x,h+1.5,z,g,.08);rbox(3.7,.35,3.9,'#7a2230',x,h+2.9,z,g,.08);rbox(1.7,1.7,.1,'#7a2230',x,h+1.6,z+1.72,g,.05);cyl(.68,.68,.12,'#fff',x,h+1.6,z+1.8,g,28).rotation.x=Math.PI/2;rbox(.07,.5,.05,'#1d1416',x,h+1.8,z+1.9,g,.01);rbox(.38,.07,.05,'#1d1416',x+.16,h+1.6,z+1.9,g,.01);for(let i=-4;i<=4;i+=2)rbox(1,.9,.08,'#8fd0ee',x+i,2.3,z+2.02,g,.02);[-3.6,-1.4,1.4,3.6].forEach(o=>cyl(.16,.2,h-1,'#fff',x+o,(h-1)/2,z+2.3,g))}
   if(key=='kouban')ball(.3,'#ef4444',x,h+.6,z+1,g);
   if(key=='drug'||key=='super')for(let i=-1;i<=1;i+=2){rbox(.9,.5,.7,'#c98b45',x+i*(w/2-.7),.25,z+2.7,g,.05);[-.25,0,.25].forEach(o=>ball(.16,key=='drug'?'#4cae6a':'#f59a23',x+i*(w/2-.7)+o,.62,z+2.7,g))}
   
@@ -325,7 +326,7 @@ function district(p,g,walker){
  const house=(x,z,c,r)=>{rbox(3.6,1.8,3,c,x,.9,z,g,.1);rbox(4,.35,3.4,r,x,1.9,z,g);solid(p,x,z,3.8,3.2)};
  
  const tower=(x,z,h,c)=>{rbox(6,h,4,c,x,h/2,z,g,.15);for(let y=1.2;y<h-.4;y+=1.2)for(let i=-2;i<=2;i++)rbox(.6,.65,.06,'#a9dcf2',x+i*1.05,y,z+2.02,g,.01);rbox(6.3,.3,4.3,'#64748b',x,h+.1,z,g,.04);solid(p,x,z,6.2,4.1)};
- tower(-27,40,6,'#e7d8c9');tower(6,40,7.5,'#cbd5e1');tower(25,40,5.5,'#f1c7b3');tower(38,40,8,'#d5cbe8');
+ tower(6,40,7.5,'#cbd5e1');tower(25,40,5.5,'#f1c7b3');tower(38,40,8,'#d5cbe8');
  [-40,-29,-8,4,25,37].forEach((x,i)=>tower(x,-37,5+i%3*2.5,['#cbd5e1','#e7d8c9','#d5cbe8'][i%3]));
  cyl(3,24,16,'#7d93c4',8,6,-68,g,40);cyl(.02,5.6,4,'#fff',8,16,-68,g,40);p.spawn=[-39,-21.5];
  /* warga & polisi */
@@ -457,25 +458,7 @@ const TR={sho:{n:'初級 Pemula',L:LES,c:'les',d:'lesDate'},
  ['ビジネス はんばい','顧客（こきゃく）=pelanggan;宣伝（せんでん）=promosi;在庫（ざいこ）=stok barang;仕入れ（しいれ）=pembelian stok;割引（わりびき）=diskon;口コミ（くちこみ）=ulasan dari mulut ke mulut'],
  ['ビジネス さいよう','採用（さいよう）=perekrutan;面接（めんせつ）=wawancara;給与（きゅうよ）=gaji;研修（けんしゅう）=pelatihan;勤務時間（きんむじかん）=jam kerja;契約（けいやく）=kontrak'],
  ['ビジネス しょうだん','打ち合わせ（うちあわせ）=rapat koordinasi;商談（しょうだん）=negosiasi bisnis;取引先（とりひきさき）=rekan bisnis;納期（のうき）=tenggat pengiriman;支払い（しはらい）=pembayaran;検討します（けんとうします）=akan kami pertimbangkan']])}};
-const CAREER={kaigo:['かいご (perawat lansia)',10000,4200,'kursus perawatan',[
- ['おはようございます。よく ねむれましたか。','Yoku nemuremashita ka','Kamu menyapa lansia. Apa arti ねむれましたか?','Apakah tidurnya nyenyak|よく ねむれた','Apakah sudah makan|ごはん','Apakah mau mandi|おふろ'],
- ['おくすりの じかんです。','Okusuri no jikan desu','Apa artinya?','Waktunya minum obat|くすり','Waktunya tidur|すいみん','Waktunya jalan-jalan|さんぽ'],
- ['すこし さむいです。','Sukoshi samui desu','Lansia merasa dingin. Responmu?','もうふを おもちします。|mōfu (selimut)','まどを あけます。|buka jendela','こおりを いれます。|tambah es'],
- ['くるまいすに うつります。','Kurumaisu ni utsurimasu','Sebelum memindahkan, kamu bilang?','ゆっくり たちましょう。|berdiri pelan-pelan','はやく してください。|cepatlah','ひとりで どうぞ。|silakan sendiri'],
- ['きぶんが わるいです。','Kibun ga warui desu','Lansia merasa tidak enak badan. Tindakanmu?','すぐ かんごしを よびます。|panggil perawat','あとで ききます。|nanti saja','テレビを つけます。|nyalakan TV'],
- ['きょうも おつかれさまでした。','Otsukaresama deshita','Akhir shift, laporan disebut?','ほうこく|melapor','そうじ|bersih-bersih','きゅうけい|istirahat']]],
- koujou:['こうじょう (pabrik)',5000,3600,'pelatihan keselamatan',[
- ['あんぜんだいいち。','Anzen daiichi','Apa artinya?','Utamakan keselamatan|あんぜん','Utamakan kecepatan|はやさ','Utamakan jumlah|かず'],
- ['ヘルメットを かぶってください。','Herumetto o kabutte kudasai','Apa yang diminta?','Pakai helm|ヘルメット','Lepas sarung tangan|てぶくろ','Cuci tangan|てあらい'],
- ['きかいを とめてください。','Kikai o tomete kudasai','Apa yang diminta?','Matikan mesin|とめる','Nyalakan mesin|うごかす','Bersihkan mesin|そうじ'],
- ['ふりょうひんが ありました。','Furyouhin ga arimashita','Ada barang cacat. Tindakanmu?','はんちょうに ほうこくします。|lapor kepala regu','そのまま はこに いれます。|masukkan saja','すてて かえります。|buang lalu pulang'],
- ['ざんぎょう できますか。','Zangyou dekimasu ka','Ditanya apa?','Bisa lembur?|ざんぎょう','Bisa libur?|やすみ','Bisa datang pagi?|はやで'],
- ['さぎょうが おわりました。','Sagyou ga owarimashita','Apa artinya?','Pekerjaan sudah selesai|おわる','Pekerjaan baru dimulai|はじめる','Mesin rusak|こしょう']]]};
-function work(k){const[nm,fee,wage,course,steps]=CAREER[k];
- if(SV.chu<6)return dialog(nm,`Lowongan ini butuh <b>semua pelajaran 中級</b>. Kamu baru ${SV.chu}/6.`,[],[['OK']]);
- SV.cert=SV.cert||[];
- if(!SV.cert.includes(k))return dialog(nm,`中級 selesai ✅ Ikut ${course} dulu: <b>¥${fee}</b>. Tabunganmu ¥${SV.coin}.`,[],SV.coin<fee?[['Kumpulkan uang dulu']]:[['Bayar & ikut',()=>{SV.coin-=fee;SV.cert.push(k);save();sfx.good();hud();work(k)}],['Nanti']]);
- dialog(nm,`Gaji penuh ¥${wage} per shift (6 situasi).`,[],[['Mulai shift',()=>talk(nm,steps,wrong=>{const pay_=Math.round(wage*Math.max(0,6-wrong)/6);SV.coin+=pay_;const bonus=wrong<=1?mission():'';save();sfx.good();hud();dialog('おつかれさま！',`Salah ${wrong} · Gaji ¥${pay_}${bonus}`,[],[['OK']])})],['Nanti']])}
+function work(k){}
 const BIZ={onigiri:['おにぎりや','Kedai onigiri','🍙',50000,5000],kafe:['カフェ','Kafe','☕',120000,14000]};
 let bizSign;
 function showBiz(){if(!SV.shop)return;const[jp,,ic]=BIZ[SV.shop],p=places.kota;if(bizSign)p.g.remove(bizSign);const c=document.createElement('canvas');c.width=1024;c.height=320;const q=c.getContext('2d');q.fillStyle='#fff';q.fillRect(0,0,1024,320);q.strokeStyle='#1557d6';q.lineWidth=26;q.strokeRect(13,13,998,294);q.textAlign='center';q.textBaseline='middle';q.fillStyle='#1d1416';q.font='bold 110px sans-serif';q.fillText(ic+' '+SV.name+'の'+jp,512,165,940);
@@ -484,29 +467,12 @@ function business(){if(SV.biz<6)return dialog('かしてんぽ (tempat disewakan
  if(SV.shop){const[jp,id,,price,inc]=BIZ[SV.shop],ready=SV.shopDate!=today();return dialog(SV.name+'の'+jp,`${id} milikmu. Omzet ¥${inc} per hari.${ready?'':' Hari ini sudah diambil.'}`,[],[...(ready?[['Ambil omzet',()=>{SV.coin+=inc;SV.shopDate=today();save();sfx.good();say('ありがとうございます');hud();business()}]]:[]),...(SV.shop=='onigiri'&&SV.coin>=BIZ.kafe[3]?[['Kembangkan jadi カフェ',()=>openBiz('kafe')]]:[]),['Tutup']])}
  dialog('かしてんぽ','ビジネス selesai ✅ Pilih usaha pertamamu. Tabungan ¥'+SV.coin,Object.entries(BIZ).map(([k,[jp,id,ic,price,inc]])=>[`${ic} ${jp}<small>${id} · modal ¥${price}<br>omzet ¥${inc}/hari</small>`,SV.coin<price?null:()=>openBiz(k)]),[['Tutup']])}
 function openBiz(k){SV.coin-=BIZ[k][3];SV.shop=k;save();showBiz();sfx.good();hud();say('かいてん おめでとうございます');dialog('かいてん！ Usaha dibuka',`${BIZ[k][1]} berdiri di distrik timur. Ambil omzetnya setiap hari.`,[],[['OK',()=>business()]])}
-function career(){const row=(n,ok,t)=>`${ok?'✅':'🔒'} <b>${n}</b> — ${t}`;
- dialog('Peluang karier',[row('アルバイト',lessons()>0,'selesaikan pelajaran 初級, lalu lamar di toko'),row('かいご & こうじょう',SV.chu>=6,`中級 ${SV.chu}/6 + biaya kursus ¥5.000–10.000`),row('Usaha sendiri (かしてんぽ)',SV.biz>=6,`ビジネス ${SV.biz}/6 + modal mulai ¥50.000`)].join('<br><br>')+`<br><br>Tabungan: ¥${SV.coin}`,[],[['Tutup']])}
-function school(k){if(!TR[k])return dialog('かゆき にほんご がっこう','Pilih kelas sesuai kemampuanmu.',[],[['初級 Pemula',()=>school('sho')],['中級 Menengah',()=>school('chu')],['ビジネス',()=>school('biz')],['Tutup']]);
- const t=TR[k],done=SV[t.c],fresh=done<t.L.length;
- dialog('クラス: '+t.n,`${done}/${t.L.length} pelajaran · Level: <b>${level()}</b>. ${fresh?'Lulus kuis untuk membuka pelajaran berikutnya.':'Semua pelajaran selesai 🎉'}`,
-  t.L.map(([n],i)=>[`${i<done?'✅':i==done&&fresh?'✨':'🔒'} ${n}<small>Pelajaran ${i+1}</small>`,i<done||i==done&&fresh?()=>lesson(k,i):null]),[['Peluang karier',()=>career()],['Tutup']])}
+function career(){}
+function school(k){}
 function lesson(k,i){const[t,w]=TR[k].L[i];dialog(t,'Ketuk untuk mendengar, lalu ikut kuis. Lulus: 5 dari 6.',w.map(([a,b])=>[`${a}<small>${b}</small>`,()=>{audio();say(a.split('（')[0])}]),[['Mulai kuis',()=>quiz(k,i)],['Kembali',()=>school(k)]])}
 function quiz(k,i){const t=TR[k],w=t.L[i][1],qs=mix(w);let n=0,right=0;const ask=()=>{if(n>=qs.length){const pass=right>=5;if(pass){sfx.good();if(i==SV[t.c]){SV[t.c]++;SV[t.d]=today();save()}}else sfx.bad();hud();return dialog(pass?'ごうかく！':'もう いちど',`Benar ${right}/${qs.length}`,[],pass&&i+1<t.L.length?[['Pelajaran berikutnya',()=>lesson(k,i+1)],['Daftar kelas',()=>school(k)]]:[['OK',()=>school(k)]])}
   const q=qs[n];say(q[0].split('（')[0]);dialog(q[0],`Soal ${n+1}/${qs.length}. Artinya apa?`,mix([q,...mix(w.filter(x=>x!=q)).slice(0,3)]).map(o=>[o[1],()=>{if(o==q){right++;sfx.pick()}else{sfx.bad();toast('Jawaban: '+q[1])}n++;ask()}]),[['Keluar']])};ask()}
-const EXTRA={konbini:['おべんとうを かった おきゃくさまに、なんと ききますか。','Obentou o katta okyakusama ni','Pelanggan membeli bekal. Apa yang kamu tawarkan?','あたためますか。|Atatamemasu ka','たべますか。|Tabemasu ka','かえりますか。|Kaerimasu ka'],
- resto:['おきゃくさまが「おかいけい」と いいました。','Okaikei','Pelanggan minta bayar. Jawabanmu?','かしこまりました。|Kashikomarimashita','おやすみなさい。|Oyasumi nasai','いただきます。|Itadakimasu'],
- italia:['りょうりを おきゃくさまに だします。','Ryouri o dashimasu','Apa yang diucapkan saat menyajikan setelah pelanggan menunggu?','おまたせしました。|Omatase shimashita','おひさしぶりです。|Ohisashiburi desu','ごちそうさまでした。|Gochisousama deshita'],
- sushi:['きぬまえに、なにを しますか。','Shigoto no mae ni','Sebelum menyentuh makanan, apa yang dilakukan?','てを あらいます。|Te o araimasu','てを ふります。|Te o furimasu','てがみを かきます。|Tegami o kakimasu']};
-EXTRA.sushi[0]='しごとの まえに、なにを しますか。';
-function interview(k){const need=WORK[k][1];if(lessons()<need)return dialog(WORK[k][0],`Manajer mencari pelamar yang sudah menyelesaikan <b>${need} pelajaran</b> di Gakkou. Kamu baru ${lessons()}.`,[],[['Ke Gakkou',()=>goSpot('gakkou')],['Nanti']]);
- dialog(WORK[k][0]+' — アルバイトぼしゅう',`<span class="q">めんせつ (interview)</span><span class="sm">6 pertanyaan. Diterima kalau salah maksimal 1.</span>`,[],[['しつれいします (mulai)',()=>talk('めんせつ',[
-  ['どうぞ。おなまえは？','Douzo. O-namae wa?','Silakan. Nama Anda?',SV.name+' と もうします。よろしくおねがいします。|... to moushimasu','なまえは ありません。|namae wa arimasen','おなまえは？|o-namae wa?'],
-  ['どうして ここで はたらきたいですか。','Doushite koko de hatarakitai desu ka','Kenapa ingin bekerja di sini?','にほんごを べんきょうしたいからです。|karena ingin belajar bahasa Jepang','ひまだからです。|karena tidak ada kerjaan','わかりません。|tidak tahu'],
-  ['しゅうに なんかい はたらけますか。','Shuu ni nankai hatarakemasu ka','Seminggu bisa masuk berapa kali?','しゅうに さんかい はたらけます。|bisa 3 kali seminggu','さんじに はたらけます。|bisa jam 3','さんにんで はたらきます。|bekerja bertiga'],
-  ['なんじから はたらけますか。','Nanji kara hatarakemasu ka','Bisa kerja mulai jam berapa?','ごじから だいじょうぶです。|mulai jam 5 bisa','ごにちから です。|mulai tanggal 5','ごえん です。|5 yen'],
-  ['アルバイトの けいけんは ありますか。','Keiken wa arimasu ka','Punya pengalaman Arubaito?','いいえ、ありません。でも がんばります。|belum, tapi akan berusaha','いいえ、いりません。|tidak perlu','はい、ありません。|ya, tidak ada'],
-  EXTRA[k]],
-  wrong=>{if(wrong<=1){SV.jobs.push(k);save();sfx.good();hud();dialog('さいよう！ Diterima',`Selamat, kamu diterima di ${WORK[k][0]}. Gaji masuk ke rekeningmu.`,[],[['Mulai kerja',()=>{enter(k);pickLevel()}],['Nanti']])}else{sfx.bad();dialog('ふさいよう… Belum diterima',`Salah ${wrong}. Pelajari lagi lalu lamar kembali.`,[],[['OK']])}})],['Batal']])}
+function interview(k){} /* isi: lib/kb-karier.js */
 function koban(){talk('こうばん',[['こんにちは。どうしましたか。','Doushimashita ka','Ada apa?','みちを ききたいです。|mau tanya jalan','みちを たべたいです。|michi o tabetai','みちで ねたいです。|michi de netai'],
   ['ぎんこうは まっすぐ いって、ひだりです。','Massugu itte, hidari desu','Ke mana arah bank?','Lurus, lalu kiri|massugu → hidari','Lurus, lalu kanan|massugu → migi','Balik arah|modotte'],
   ['わかりましたか。','Wakarimashita ka','Sudah paham?','はい、ありがとうございます。|hai, terima kasih','いいえ、おやすみなさい。|iie, oyasumi','いただきます。|itadakimasu']],()=>{let m='';if(SV.koban!=today()){SV.koban=today();SV.coin+=300;m=' +¥300';save();hud()}toast('おきをつけて！','Hati-hati di jalan'+m)},true)}
@@ -562,7 +528,7 @@ function hud(){$('yen').textContent='¥'+(SV.coin+(state=='play'||state=='wait'?
  else Q.innerHTML=cur in IX?`<em>SIAP KERJA</em><b>${places[cur].name}</b><div>Pilih tingkat bahasa untuk mulai shift.</div>`:cur=='kota'?`<em>MISI HARI INI</em><b>Rajin Arubaito ${Math.min(SV.today,3)}/3</b><div class="pbar"><i style="width:${Math.min(SV.today,3)*33.4}%"></i></div><div>${SV.lesDate==today()?'Pelajaran hari ini selesai ✅':'Pelajaran baru menunggu di がっこう'}</div>`:`<em>APAATO</em><b>${SV.house?'Rumahmu':'Kamarmu'}</b><div>Kasur, meja, dan lemari bisa diketuk.</div>`;
  Q.classList.toggle('min',!questOpen);Q.onclick=e=>{if(e.target.tagName!='BUTTON'){questOpen=!questOpen;Q.classList.toggle('min',!questOpen)}};
  $('mapb').style.display=$('vehb').style.display=cur=='kota'?'':'none'}
-function dialog(title,text,cards,buttons){stop();$('dt').textContent=title;$('dp').innerHTML=text||'';const G=$('dg'),B=$('db');G.innerHTML='';B.innerHTML='';
+function dialog(title,text,cards,buttons){stop();$('dt').textContent=title;$('dp').innerHTML=text||'';const G=$('dg'),B=$('db');G.innerHTML='';B.innerHTML='';$('dlg').classList.remove('iv','iv2','rp');
  (cards||[]).forEach(([h,f,dis])=>{const e=document.createElement(f?'button':'div');e.innerHTML=h;if(f)e.onclick=f;if(dis)e.disabled=true;G.append(e)});
  (buttons||[['Tutup']]).forEach(([t,f])=>{const b=document.createElement('button');b.className='main';b.textContent=t;b.onclick=()=>{$('dlg').classList.remove('on');f&&f()};B.append(b)});$('dlg').classList.add('on')}
 const open=()=>$('dlg').classList.contains('on')||$('intro').classList.contains('on');
@@ -630,8 +596,8 @@ function act(d){audio();
  else if(d.park)walkTo(d.x,d.z,park);
  else if(d.ad)walkTo(d.x,d.z,()=>adInfo(d.ad));
  else if(d.cls)walkTo(d.x,d.z,()=>school(d.cls));
- else if(d.rec)walkTo(d.x,d.z,()=>{say('いらっしゃいませ');dialog('うけつけ',`<span class="q">ようこそ、${SV.name}さん！</span><span class="sm">Selamat datang. Mau masuk kelas yang mana?</span>`,[],[['初級 Pemula',()=>school('sho')],['中級 Menengah',()=>school('chu')],['ビジネス',()=>school('biz')],['Nanti']])});
- else if(d.go)walkTo(d.x,d.z,()=>{const k=d.go,f={sim:simSchool,bike:()=>dealer(),jitensha:()=>dealer(['bike'],'じてんしゃや'),kagu,fudosan,ginkou:bank,gakkou:()=>enter('gakkou'),kouban:koban,drug:()=>mart('drug'),super:()=>mart('super'),kaigo:()=>work('kaigo'),koujou:()=>work('koujou'),mise:business,fukuya:()=>enter('fukuya')}[k];if(f)return f();
+ else if(d.rec)walkTo(d.x,d.z,()=>{say('いらっしゃいませ');school()});
+ else if(d.go)walkTo(d.x,d.z,()=>{const k=d.go,f={sim:simSchool,bike:()=>dealer(),jitensha:()=>dealer(['bike'],'じてんしゃや'),kagu,fudosan,ginkou:bank,gakkou:()=>enter('gakkou'),kouban:koban,drug:()=>mart('drug'),super:()=>mart('super'),kaigo:()=>work('kaigo'),koujou:()=>work('koujou'),daigaku:()=>daigaku(),mise:business,fukuya:()=>enter('fukuya')}[k];if(f)return f();
   if(WORK[k]){if(!SV.acc)return dialog(WORK[k][0],'Sebelum bisa digaji, kamu perlu rekening bank.',[],[['Ke ぎんこう',()=>goSpot('ginkou')],['Nanti']]);if(!SV.jobs.includes(k))return interview(k)}
   enter(k);if(state=='lobby')pickLevel()});
  else if(d.soon)walkTo(d.x,d.z,()=>toast('じゅんびちゅう',d.soon+' segera dibuka'));
@@ -858,8 +824,8 @@ function applyLook(){if(!SV.look){paintAva();return}const l=SV.look,st=LOOK.styl
  me.children.forEach(c=>{if(c.material===M('#1557d6'))c.material=apronMat});paintAva()}
 const fileIn=document.createElement('input');fileIn.type='file';fileIn.accept='image/*';fileIn.style.display='none';document.body.append(fileIn);
 fileIn.onchange=()=>{const f=fileIn.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=160;const s=Math.min(im.width,im.height);c.getContext('2d').drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,160,160);SV.photo=c.toDataURL('image/jpeg',.82);save();paintAva();profile()};im.onerror=()=>toast('Foto tidak bisa dibaca','Coba JPG atau PNG');im.src=r.result};r.readAsDataURL(f);fileIn.value=''};
-function profile(){const bar=(n,v,t)=>`<div class="sk"><span>${n}</span><i><b style="width:${Math.min(100,v)}%"></b></i><em>${t}</em></div>`,les=lessons(),cert=(SV.cert||[]).length,lic=Object.values(SV.sim||{}).filter(Boolean).length;
- dialog('プロフィール · '+SV.name,`<img class="pf" src="${myPhoto()}" alt=""><div class="sm">Level bahasa: <b>${level()}</b> · Kosakata dipelajari: <b>${les*6}</b></div>`+bar('日本語 Bahasa',les/(LES.length+12)*100,`${les}/${LES.length+12}`)+bar('接客 Layanan',(SV.shifts||0)*5,`${SV.shifts||0} shift`)+bar('運転 Mengemudi',lic*50,`${lic} SIM`)+bar('介護・工場 Teknis',cert*50,`${cert} sertifikat`)+bar('経営 Bisnis',SV.biz/6*70+(SV.shop?30:0),SV.shop?'punya usaha':`${SV.biz}/6`)+bar('🍙 Kenyang',SV.food,(SV.food|0)+'%')+bar('⚡ Tenaga',SV.nrg,(SV.nrg|0)+'%'),
+function profile(){const bar=(n,v,t)=>`<div class="sk"><span>${n}</span><i><b style="width:${Math.min(100,v)}%"></b></i><em>${t}</em></div>`,les=lessons(),cert=Object.values(SV.ssw||{}).filter(x=>x.exam).length,lic=Object.values(SV.sim||{}).filter(Boolean).length;
+ dialog('プロフィール · '+SV.name,`<img class="pf" src="${myPhoto()}" alt=""><div class="sm">Level bahasa: <b>${level()}</b> · Kosakata dipelajari: <b>${les*6}</b></div>`+bar('日本語 Bahasa',les/(LES.length+12)*100,`${les}/${LES.length+12}`)+bar('接客 Layanan',(SV.shifts||0)*5,`${SV.shifts||0} shift`)+bar('運転 Mengemudi',lic*50,`${lic} SIM`)+bar('特定技能 SSW',cert*10,`${cert}/10 ujian`)+bar('経営 Bisnis',SV.biz/6*70+(SV.shop?30:0),SV.shop?'punya usaha':`${SV.biz}/6`)+bar('🍙 Kenyang',SV.food,(SV.food|0)+'%')+bar('⚡ Tenaga',SV.nrg,(SV.nrg|0)+'%'),
   [['📷 Upload foto<small>tersimpan di perangkat ini saja</small>',()=>fileIn.click()],['🎨 Pilih ilustrasi<small>8 karakter siap pakai</small>',gallery],['🧍 Ubah avatar<small>baju, rambut, hijab, kacamata</small>',editor],[cur=='apaato'?'🍳 Masak':'🏠 Pulang<small>masak & istirahat di apaato</small>',()=>{$('dlg').classList.remove('on');cur=='apaato'?cook():goSpot('apaato')}]],[['Tutup']])}
 function gallery(){dialog('Pilih ilustrasi','Foto profil dan karaktermu ikut berubah.',AVA.map((l,i)=>[`<img class="pf" src="${face(l)}" alt="karakter ${i+1}">`,()=>{SV.look={...l};SV.photo='';save();applyLook();profile()}]),[['Kembali',profile]])}
 function editor(){const l=SV.look||(SV.look={...DEF}),name={shirt:'👕 Baju',hair:'💇 Warna rambut / hijab',style:'✂️ Gaya',skin:'✋ Kulit',glasses:'👓 Kacamata'};
@@ -880,7 +846,7 @@ const gear=document.createElement('button');gear.textContent='⚙️';gear.setAt
 {const _step=step;step=function(dt){if(camX!=null||cur=='kota')env(dt);needs(dt);_step(dt)};
  const _begin=begin;begin=function(l){if(tooTired())return;_begin(l)};
  const _finish=finish;finish=function(){if(isNight()&&pay){pay=Math.round(pay*1.25);toast('しんやてあて','Bonus kerja malam +25%')}_finish();afterShift()};
- const _work=work;work=function(k){if((SV.cert||[]).includes(k)&&SV.chu>=6&&tooTired())return;_work(k)};
+ const _work=work;work=function(k){_work(k)};
  const _act=act;act=function(d){const f=d.ramen?ramen:d.vend?vendm:d.cook?cook:d.act=='bed'?sleep:null;if(!f)return _act(d);audio();walkTo(d.x,d.z,()=>{if(d.face!=null)me.rotation.y=d.face;f()})};}
 applySet();applyLook();
 /* ===== interior toko gaya baru, KAYUKI STORE, karakter pria/wanita ===== */
@@ -1018,7 +984,7 @@ need.style.cursor='pointer';need.addEventListener('click',e=>{e.stopPropagation(
  const _t=tooTired;tooTired=()=>{const r=_t();if(r){const b=document.createElement('button');b.className='main';b.textContent='🧭 Antar aku';b.onclick=helpGo;$('db').prepend(b)}return r}}
 /* ---------- rapikan tombol bawah ---------- */
 {const st=document.createElement('style');st.textContent=`.touch #dock{left:calc(var(--cw) + 20px);right:calc(226px + env(safe-area-inset-right));margin:0 auto;transform:none;width:max-content;max-width:calc(100% - var(--cw) - 246px);gap:2px}
-.touch #dock button{width:54px;flex:0 1 54px;min-width:0;padding:5px 0}.touch #dock button span{font-size:9.5px}.touch #okb{right:calc(146px + env(safe-area-inset-right))}#jp{word-break:keep-all;overflow-wrap:anywhere}`;document.head.append(st)}
+.touch #dock button{width:54px;flex:0 1 54px;min-width:0;padding:5px 0}.touch #dock button span{font-size:9.5px}.touch #okb{right:calc(146px + env(safe-area-inset-right))}#dlg.iv>*{padding-top:8px;padding-bottom:8px;max-height:96vh;overflow:auto}#dlg.iv .q{font-size:15px;line-height:1.4}#dlg.iv .sm{font-size:11px}#dlg.iv #dt{font-size:13px;margin:0}#dlg.iv #dg{grid-template-columns:1fr;gap:5px;margin-top:5px}#dlg.iv #dg button{padding:4px 8px;font-size:13px;line-height:1.3;min-height:0}#dlg.iv #dg small{font-size:10px;display:block}#dlg.iv #db{margin-top:6px}#dlg.iv #db button{padding:6px 14px;min-height:0}#jp{word-break:keep-all;overflow-wrap:anywhere}`;document.head.append(st)}
 /* ---------- bonus absen, kuis kotoba, stempel ---------- */
 const kemarin=()=>{const y=new Date();y.setDate(y.getDate()-1);return y.getFullYear()+'-'+(y.getMonth()+1)+'-'+y.getDate()};
 const absenDay=()=>SV.absen==today()?SV.absenN:SV.absen==kemarin()?(SV.absenN||0)%7+1:1;
@@ -1033,7 +999,7 @@ function kuis(){const soal=acak(Object.keys(ITEMS)).slice(0,5),paid=SV.kuis==tod
    const hadiah=paid?0:benar*200;if(!paid){SV.kuis=today();SV.coin+=hadiah}if(benar==5)SV.sempurna=true;save();hud();
    dialog('📝 Hasil kuis',`Benar <b>${benar}/5</b><br>${paid?'Hadiah hari ini sudah diambil, ini latihan saja.':'Hadiah +¥'+hadiah}`,[],[['Main lagi',kuis],['Tutup']])}]),[['Berhenti']])};tanya()}
 const STEMPEL=[['🏦','Punya rekening',()=>SV.acc],['✏️','Pelajaran pertama',()=>SV.les>0],['💼','Diterima Arubaito',()=>SV.jobs.length>0],['💴','10 shift kerja',()=>SV.shifts>=10],['👕','Beli baju baru',()=>SV.wear.outfits.length>1],
- ['🛋️','Punya 3 perabot',()=>SV.furn.length>=3],['🚲','Punya kendaraan',()=>SV.veh.length>0],['📝','Kuis 5/5',()=>SV.sempurna],['📅','Absen 7 hari',()=>SV.absenN>=7],['🏠','Apaato milik sendiri',()=>SV.house]];
+ ['🛋️','Punya 3 perabot',()=>SV.furn.length>=3],['🚲','Punya kendaraan',()=>SV.veh.length>0],['📝','Kuis 5/5',()=>SV.sempurna],['📅','Absen 7 hari',()=>SV.absenN>=7],['🏠','Apaato milik sendiri',()=>SV.house],['🎓','Lulus Nihongo Gakkou',()=>SV.grad],['🪪','Lulus ujian SSW',()=>Object.values(SV.ssw||{}).some(x=>x.exam)],['🏛️','Lulus Daigaku',()=>SV.dai&&SV.dai.grad]];
 const stempelSiap=()=>STEMPEL.map((s,i)=>i).filter(i=>STEMPEL[i][2]()&&!(SV.stp||[]).includes(i));
 function stempel(){const baru=stempelSiap();if(baru.length){SV.stp=[...(SV.stp||[]),...baru];SV.coin+=baru.length*1000;save();hud();sfx.good();toast('スタンプ！',`${baru.length} stempel baru · +¥${baru.length*1000}`)}
  dialog('🎖️ スタンプ · Koleksi stempel',`${(SV.stp||[]).length}/${STEMPEL.length} terkumpul · tiap stempel ¥1000`,STEMPEL.map(([ic,n],i)=>{const got=(SV.stp||[]).includes(i);return[`<span style="${got?'':'filter:grayscale(1);opacity:.35'}">${ic}</span> ${n}<small>${got?'✓ sudah dicap':'belum'}</small>`]}))}
@@ -1045,7 +1011,8 @@ GUIDE.splice(GUIDE.length-1,0,['🎁 Hadiah harian','Tekan <b>🎯 Misi</b> untu
 {const st=document.createElement('style');st.textContent='.week{display:flex;gap:4px;justify-content:center;margin-top:10px}.week i{font-style:normal;font-size:11px;border:2px solid #eadfe1;border-radius:10px;padding:5px 6px}.week i b{display:block;font-size:15px}.week i.on{background:#f4c95d;border-color:#f4c95d}.week i.now{border-color:#1557d6;color:#1557d6}.kata{font-size:28px;font-weight:900;margin:4px 0}';document.head.append(st)}
 
 enter('kota');state='intro';document.body.classList.remove('working');requestAnimationFrame(loop);
-window.__t={lmInfo,LM,interact,JOY,adInfo,SV,hud,bank,school,interview,koban,STOPS,SPOTS,goSpot,quest,rideTo,exam,dealer,kagu,townMap,simSchool,makeOrder:l=>{lv=l;return makeOrder(null)},step,cam,enter,begin,pickLevel,act,places,me,solve(){order.want.forEach(([k,q])=>{for(let i=0;i<q;i++)hand.push(k)});drawHand();judge(order.table)},get s(){return{state,cur,order,ok,n,TOTAL,x:me.position.x,z:me.position.z,coin:SV.coin,hand:hand.join()}}};
+window.__t={lmInfo,LM,interact,JOY,adInfo,SV,hud,bank,koban,STOPS,SPOTS,goSpot,quest,rideTo,exam,dealer,kagu,townMap,simSchool,makeOrder:l=>{lv=l;return makeOrder(null)},step,cam,enter,begin,pickLevel,act,places,me,solve(){order.want.forEach(([k,q])=>{for(let i=0;i<q;i++)hand.push(k)});drawHand();judge(order.table)},get s(){return{state,cur,order,ok,n,TOTAL,x:me.position.x,z:me.position.z,coin:SV.coin,hand:hand.join()}}};
 </script><!-- Suara: VOICEVOX:四国めたん -->
 <script src="lib/kb-kota.js"></script>
+<script src="lib/kb-karier.js"></script>
 </body></html>
