@@ -164,18 +164,20 @@ const fx=f=>()=>{if(SV.set.sfx)f()},sfx0={pick:()=>tone(440,.12,'sine',.25,0,880
 const sfx={};for(const k in sfx0)sfx[k]=fx(sfx0[k]);
 const mel=[72,76,79,76,74,77,81,77,76,79,84,79,77,74,71,74],bass=[48,50,52,43],hz=n=>440*2**((n-69)/12);
 function audio(){if(navigator.audioSession)navigator.audioSession.type='playback';if(AC){AC.resume();return}AC=new(window.AudioContext||window.webkitAudioContext)();master=AC.createGain();master.connect(AC.destination);
- timer=setInterval(()=>{if(AC.state!='running'||!SV.set.music)return;const i=beat++%32;tone(hz(mel[(i+(i>15?4:0))%16]),.24,'triangle',.045);if(i%4==0)tone(hz(bass[(i/8|0)%4]),.7,'sine',.12);if(i%2)tone(6000,.03,'square',.008)},270)}
+ timer=setInterval(()=>{if(AC.state!='running'||!SV.set.music||AC.currentTime<quiet)return;const i=beat++%32;tone(hz(mel[(i+(i>15?4:0))%16]),.24,'triangle',.045);if(i%4==0)tone(hz(bass[(i/8|0)%4]),.7,'sine',.12);if(i%2)tone(6000,.03,'square',.008)},270)}
 const VOICE={};
 let vSrc=[],vId=0,quiet=0;const vBuf={};
 const vNorm=t=>String(t).replace(/[（(][^）)]*[）)]/g,'').replace(/[^\u3041-\u3096\u30a1-\u30fa\u30fc\u4e00-\u9fff々0-9A-Za-z]/g,'');
 const vHira=s=>s.replace(/[\u30a1-\u30f6]/g,c=>String.fromCharCode(c.charCodeAt(0)-96));
 /* pecah ucapan menjadi potongan suara yang ada; kata yang belum direkam dieja per suku kata, jadi tidak pernah butuh suara HP */
 function vParts(t){const s=vNorm(t),n=s.length;if(!n)return null;if(VOICE[s])return[s];const D=[[0,[]]];for(let j=1;j<=n;j++){let b=null;for(let i=Math.max(0,j-70);i<j;i++){if(!D[i])continue;const w=s.slice(i,j),L=j-i;let c,k=null;if(VOICE[w]&&(L>2||!/^[\u3041-\u30ff]+$/.test(w))){c=1;k=w}else if(L<3&&VOICE[vHira(w)]){c=3;k=vHira(w)}else if(VOICE[w]){c=2;k=w}else if(L==1)c=w=='ー'||w=='っ'||w=='ッ'?2:14;else continue;c+=D[i][0];if(!b||c<b[0])b=[c,k?D[i][1].concat(k):D[i][1]]}D[j]=b}const r=D[n]&&D[n][1];if(D[n]&&D[n][0]>2&&window.KB_SUARA&&KB_SUARA.siap)KB_SUARA.hilang.add(t);return r&&r.length?r:null}
-const vLoad=k=>vBuf[k]||(vBuf[k]=new Promise((ok,no)=>{const b=atob(VOICE[k]),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);AC.decodeAudioData(a.buffer,ok,no)}));
+const vLoad=k=>vBuf[k]||(vBuf[k]=new Promise((ok,no)=>{const b=atob(VOICE[k]),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);AC.decodeAudioData(a.buffer,u=>{const d=u.getChannelData(0);let m=0;for(let i=0;i<d.length;i++){const x=d[i]<0?-d[i]:d[i];if(x>m)m=x}u.keras=m>.05?Math.min(3.2,.92/m):1.6;ok(u)},no)}));
+/* jalur suara: sedikit penegas huruf agar kata terdengar jelas */
+let vJalur=null;const vOut=()=>{if(!vJalur||vJalur.context!==AC){const eq=AC.createBiquadFilter();eq.type='peaking';eq.frequency.value=3000;eq.Q.value=.8;eq.gain.value=4;const k=AC.createDynamicsCompressor();k.threshold.value=-10;k.ratio.value=4;k.attack.value=.004;k.release.value=.2;eq.connect(k).connect(master);vJalur=eq}return vJalur};
 function hush(){vId++;vSrc.forEach(n=>{try{n.stop()}catch(e){}});vSrc=[];quiet=0;window.speechSynthesis&&speechSynthesis.cancel()}
 function say(t){hush();if(muted)return;audio();const id=vId,S=window.KB_SUARA;if(S&&!S.siap){S.p.then(()=>{if(id==vId)say(t)});return}const p=vParts(t);
  if(!p)return;
- quiet=AC.currentTime+3;Promise.all(p.map(vLoad)).then(bufs=>{if(id!=vId)return;let at=AC.currentTime+.03;for(const b of bufs){const n=AC.createBufferSource();n.buffer=b;const g=AC.createGain();g.gain.value=1.6;n.connect(g).connect(master);n.start(at);vSrc.push(n);at+=b.duration-.06}quiet=at+.2}).catch(()=>{quiet=0})}
+ quiet=AC.currentTime+3;Promise.all(p.map(vLoad)).then(bufs=>{if(id!=vId)return;let at=AC.currentTime+.03;for(const b of bufs){const n=AC.createBufferSource();n.buffer=b;const g=AC.createGain();g.gain.value=b.keras||1.6;n.connect(g).connect(vOut());n.start(at);vSrc.push(n);at+=b.duration-.06}quiet=at+.2}).catch(()=>{quiet=0})}
 
 /* tempat */
 const places={},P=n=>{const g=new THREE.Group();scene.add(g);return places[n]={g,obs:[],hot:[],bounds:null,name:''}};
@@ -638,8 +640,14 @@ $('snd').onclick=()=>{muted=!muted;$('snd').textContent=muted?'🔇':'🔊';if(m
 let VW=1,VH=1,SW=0,CW=230,rot=false;
 const coarse=matchMedia('(pointer:coarse)').matches;
 const speed=()=>cur=='kota'&&SV.ride&&VEH[SV.ride]?VEH[SV.ride][3]*(SV.bbm&&SV.bbm[SV.ride]===0?.22:1):8.5;
+/* HP tegak = layar game diputar: geser bawaan peramban jadi salah arah, jadi digulung sendiri */
+{const st=document.createElement('style');st.textContent='body.diputar #app,body.diputar #app *{touch-action:none!important}';document.head.append(st);
+ let g=null;const cari=(t,k)=>{for(let e=t;e&&e!==document.body;e=e.parentElement){const c=getComputedStyle(e),o=k=='y'?c.overflowY:c.overflowX;if((o=='auto'||o=='scroll')&&(k=='y'?e.scrollHeight>e.clientHeight+1:e.scrollWidth>e.clientWidth+1))return e}return null};
+ addEventListener('touchstart',e=>{const t=e.target;g=rot&&e.touches.length==1&&$('app').contains(t)&&!t.closest('input[type=range],canvas,#pad')?{x:e.touches[0].clientX,y:e.touches[0].clientY,v:cari(t,'y'),h:cari(t,'x')}:null},{capture:true,passive:true});
+ addEventListener('touchmove',e=>{if(!g)return;const t=e.touches[0],dx=t.clientX-g.x,dy=t.clientY-g.y;g.x=t.clientX;g.y=t.clientY;if(g.v)g.v.scrollTop-=dx;if(g.h)g.h.scrollLeft+=dy},{capture:true,passive:true})}
 function resize(){rot=coarse&&SV.rot!==false&&innerHeight>innerWidth;const W=rot?innerHeight:innerWidth,H=rot?innerWidth:innerHeight,A=$('app');
  A.style.width=W+'px';A.style.height=H+'px';A.style.transform=rot?`translateY(${innerHeight}px) rotate(-90deg)`:'none';
+ document.body.classList.toggle('diputar',rot);
  CW=Math.round(Math.min(270,Math.max(196,W*.22)));VW=W;VH=H;R.setSize(W,H);R.domElement.style.left='0';R.domElement.style.top='0';cam.aspect=W/H;cam.updateProjectionMatrix();
  document.documentElement.style.setProperty('--cw',CW+'px');$('rot').style.display=coarse?'':'none'}
 addEventListener('resize',resize);resize();
