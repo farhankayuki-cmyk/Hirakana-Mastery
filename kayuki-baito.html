@@ -257,7 +257,7 @@ const SPOTS={
  sim:['じどうしゃがっこう','Sekolah mengemudi',-39,-3,'#d6ecd2','#3b7a68',8],italia:['サイゼリヤ','Resto Italia (kerja)',-27,-3,'#fbeedc','#1f7a45',6.5],ginkou:['ぎんこう','Bank',-9,-3,'#eef1f6','#1f3a6e',7.5],konbini:['コンビニ','Konbini (kerja)',6,-3,'#fff1dc','#1557d6',6.5],drug:['ドラッグストア','Toko obat',25,-3,'#fff6c2','#e0a100',6.5],bike:['くるまや','Dealer motor & mobil',38,-3,'#ffd9c9','#d96c3d',6.5],
  kaigo:['かいご','Panti lansia',-39,20,'#d9cdea','#6b5b95',6.5],kagu:['かぐや','Toko perabot',-27,20,'#f7c9d6','#a23b5c',6.5],kouban:['こうばん','Pos polisi',25,20,'#e3ebf5','#14213d',5.5],super:['業務スーパー','Supermarket grosir',38,20,'#e4f4d8','#2e7d32',7],
  koujou:['こうじょう','Pabrik',-39,40,'#dfe3e6','#4b5563',7],daigaku:['かゆき だいがく','Kayuki Daigaku',-27.3,40,'#f6efe2','#7a2230',10],jitensha:['じてんしゃや','Toko sepeda',-9,40,'#dff1f8','#2b8ca8',6.5],mise:['かしてんぽ','Tempat usahamu',60,39,'#fdf1d8','#9a6a12',8],fukuya:['KAYUKI STORE','Toko baju Kayuki',-27,-25,'#f7f3ee','#1d1416',7]};
-const SOON={},ROADZ=[-14,10,31,52,73],ROADX=[-18,16,48];
+const SOON={},ROADZ=[-14,10,31,52,73],ROADX=[-47.5,-18,16,48,91];
 const STOPS={s1:['アパートまえ',-33,-17,-14],s2:['がっこうまえ',-1,-17,-14],s3:['レストランがい',31.5,-17,-14],s4:['じどうしゃがっこうまえ',-33,7,10],s5:['ぎんこうまえ',-1.5,7,10],s6:['ドラッグストアまえ',31.5,7,10],s7:['かぐやまえ',-33,28,31],s8:['こうえんまえ',-1.5,28,31],s9:['スーパーまえ',31.5,28,31],s10:['ビジネスちくまえ',31.5,49,52],s11:['のうじょうまえ',-33,70,73],s12:['くうこうまえ',57,70,73]};
 const npcs=[],traffic=[];let police;
 const LM={tower:['東京タワー','Tokyo Tower',61,-23,'Menara merah-putih di Tokyo, tinggi 333 m, selesai dibangun tahun 1958. Dulu jadi menara pemancar utama dan sekarang jadi ikon kota.',[['とう','menara'],['あかい','merah'],['てんぼうだい','dek pandang']]],
@@ -289,8 +289,8 @@ function district(p,g,walker){
 {const p=P('kota');p.name='🗾 まち';const g=p.g;p.bounds=[-88,86,-32.6,78];p.cs=.8;p.arrows={};
  rbox(152,.2,146,'#a9d67f',21,-.11,25,g,.02);
  const flat=(w,d,c,x,y,z)=>{const m=mesh(new THREE.BoxGeometry(w,.02,d),c,x,y,z,g);m.castShadow=false};
- ROADZ.forEach(z=>{flat(148,7,'#d8d2c4',21,.01,z);flat(148,4,'#565a66',21,.025,z);for(let x=-48;x<94;x+=3)flat(1.4,.14,'#fff',x,.04,z)});
- ROADX.forEach(x=>{flat(7,134,'#d8d2c4',x,.015,27);flat(4,134,'#565a66',x,.03,27);for(let z=-39;z<94;z+=3)flat(.14,1.4,'#fff',x,.045,z)});
+ ROADZ.forEach(z=>{flat(145.5,7,'#d8d2c4',21.75,.01,z);flat(142.5,4,'#565a66',21.75,.025,z);for(let x=-45;x<89;x+=3)flat(1.4,.14,'#fff',x,.04,z)});
+ ROADX.forEach(x=>{flat(7,175,'#d8d2c4',x,.015,47.5);flat(4,175,'#565a66',x,.03,47.5);for(let z=-39;z<134;z+=3)flat(.14,1.4,'#fff',x,.045,z)});
  ROADZ.forEach(z=>ROADX.forEach(x=>{flat(4,4,'#565a66',x,.05,z);[-3,3].forEach(o=>{for(let i=-3;i<4;i+=2)flat(1.6,.34,'#fff',x+o,.06,z+i*.5)});
   cyl(.08,.08,2.6,'#4b5563',x+2.8,1.3,z-2.8,g);rbox(.9,.36,.3,'#2b2f3a',x+2.8,2.7,z-2.8,g,.05);['#4ade80','#facc15','#ef4444'].forEach((c,i)=>ball(.11,c,x+2.55+i*.25,2.7,z-2.62,g))}));
  Object.entries(SPOTS).forEach(([key,[jp,,x,z,wall,roof,w]],n)=>{const h=key=='gakkou'?4.6:key=='ginkou'?4.2:key=='kouban'?2.8:3+n%3*.5;
@@ -340,11 +340,11 @@ function district(p,g,walker){
  const car=c=>{const m=new THREE.Group();m.userData.mobil=c;[-.75,.75].forEach(x=>[-.85,.85].forEach(z=>{const w=cyl(.3,.3,.22,'#22232a',x,.34,z,m);w.rotation.z=Math.PI/2}));rbox(1.6,.6,2.6,c,0,.66,0,m,.22);rbox(1.35,.55,1.2,'#9fdcef',0,1.13,-.2,m,.2);return m};
  const drive=(m,axis,line,dir,sp,off)=>{g.add(m);traffic.push({m,axis,sp:sp*dir});if(axis=='x'){m.position.set(off,0,line+dir);m.rotation.y=dir*Math.PI/2}else{m.position.set(line-dir,0,off);m.rotation.y=dir>0?0:Math.PI}};
  drive(car('#2b6cb0'),'x',-14,1,9,-20);drive(car('#f2a93b'),'x',-14,-1,7,25);drive(car('#e5e7eb'),'x',10,1,8,30);drive(car('#1d1416'),'x',31,-1,10,0);drive(car('#8e5bb5'),'z',-18,1,8,0);drive(car('#1557d6'),'z',16,-1,9,30);
- const cb=ad=>{const m=new THREE.Group();[-1,1].forEach(q=>{const b=new THREE.Group();b.position.set(q*.95,.82,0);b.rotation.y=q*Math.PI/2;m.add(b);board(ad,2,0,0,0,b)});rbox(1.8,1.6,4.6,'#e9a23b',0,1.2,0,m,.25);rbox(1.86,.6,3.8,'#bfeaf7',0,1.55,0,m,.05);[-.8,.8].forEach(x=>[-1.5,1.5].forEach(z=>{const w=cyl(.4,.4,.3,'#22232a',x,.45,z,m);w.rotation.z=Math.PI/2}));return m};
+ const cb=ad=>{const m=new THREE.Group();m.userData.bus=ad=='ky'?'oren':'truk';[-1,1].forEach(q=>{const b=new THREE.Group();b.position.set(q*.95,.82,0);b.rotation.y=q*Math.PI/2;m.add(b);board(ad,2,0,0,0,b)});rbox(1.8,1.6,4.6,'#e9a23b',0,1.2,0,m,.25);rbox(1.86,.6,3.8,'#bfeaf7',0,1.55,0,m,.05);[-.8,.8].forEach(x=>[-1.5,1.5].forEach(z=>{const w=cyl(.4,.4,.3,'#22232a',x,.45,z,m);w.rotation.z=Math.PI/2}));return m};
  drive(cb('ky'),'x',10,-1,6,-30);drive(cb('kjc'),'x',31,1,6,20);district(p,g,walker)}
 function townLife(dt){npcs.forEach(n=>{const o=n.o,dx=n.to[0]-o.position.x,dz=n.to[1]-o.position.z,L=Math.hypot(dx,dz);if(L<.2){n.to=n.to==n.b?n.a:n.b;return}
   o.position.x+=dx/L*n.sp*dt;o.position.z+=dz/L*n.sp*dt;o.rotation.y=Math.atan2(dx,dz);o.t+=dt*n.sp*4;const s=Math.sin(o.t)*.55;o.legs[0].rotation.x=s;o.legs[1].rotation.x=-s;o.arms[0].rotation.x=-s*.6;o.arms[1].rotation.x=s*.6});
- traffic.forEach(v=>{const k=v.axis,q=v.m.position;q[k]+=v.sp*dt;const M=k=='x'?94:92;if(q[k]>M)q[k]=-50;if(q[k]<-50)q[k]=M})}
+ if(window.KB_LALIN)return KB_LALIN(dt);traffic.forEach(v=>{const k=v.axis,q=v.m.position;q[k]+=v.sp*dt;const M=k=='x'?94:92;if(q[k]>M)q[k]=-50;if(q[k]<-50)q[k]=M})}
 
 /* kendaraan */
 const VEH={bike:['じてんしゃ','Sepeda',3000,13,''],motor:['バイク','Motor',25000,19,'motor'],car:['くるま','Mobil',80000,25,'car']};
@@ -650,7 +650,7 @@ function step(dt){T+=dt;const tn=Math.tan(17*Math.PI/180);cam.fov=34;
  if(riding){walking=false;me.legs[0].rotation.x=me.legs[1].rotation.x=-.7}
  const p=places[cur];let tx,tz,d;
  SW=cur=='kota'?0:CW+14;document.documentElement.style.setProperty('--sw',SW+'px');const av=(VW-SW)/VH;if(SW)cam.setViewOffset(VW,VH,-SW/2,0,VW,VH);else cam.clearViewOffset();
- if(cur=='kota'){d=Math.max(38,Math.min(52,30/2/tn/cam.aspect));tx=Math.max(-78,Math.min(106,me.position.x));if(tx>44)d*=1+Math.min(1,(tx-44)/10)*.35;tz=Math.max(-24,Math.min(70,me.position.z+4))}
+ if(cur=='kota'){d=Math.max(38,Math.min(52,30/2/tn/cam.aspect));tx=Math.max(-78,Math.min(111,me.position.x));if(tx>44)d*=1+Math.min(1,(tx-44)/10)*.35;tz=Math.max(-24,Math.min(70,me.position.z+4))}
  else{const fit=Math.max((p.w+3)/2/tn/av,(p.d*.8+4)/2/tn),cap=cur=='apaato'?40:36;d=Math.min(fit,cap);const half=d*tn*av,m=Math.max(0,p.w/2+.8-half);tx=Math.max(-m,Math.min(m,me.position.x));tz=0}
  if(camX==null){camX=tx;camZ=tz}camX+=(tx-camX)*Math.min(1,dt*5);camZ+=(tz-camZ)*Math.min(1,dt*5);
  const fk=cur=='kota'?Math.max(0,Math.min(1,(camX-48)/10))*Math.max(0,Math.min(1,(-10-me.position.z)/14)):0,vw=VIEW[SV.set.view],el=cur=='kota'?Math.min(vw.el,.8-.34*fk):.74;if(cur=='kota')d*=vw.d;if(cur!='kota')d*=$('dock').closest('.touch')?1.2:1.1;const ly=cur=='kota'?vw.ly*(1-fk):1.25;cam.position.set(camX,Math.sin(el)*d,camZ+Math.cos(el)*d);cam.lookAt(camX,.7+ly+5*fk,camZ-.2-6*fk);cam.updateProjectionMatrix();
@@ -701,18 +701,18 @@ const K=places.kota,KG=K.g;
  const park=(x,z)=>x>-16&&x<9&&z>12&&z<27,fuji=(x,z)=>(x>50&&x<88&&z<-24)||(x<40&&x>-24&&z<-52);
  const boxes=K.hot.map(h=>{const p=h.geometry.parameters;return[h.position.x-p.width/2,h.position.x+p.width/2,h.position.z-p.depth/2,h.position.z+p.depth/2]});
  const marks=Object.values(SPOTS).map(s=>[s[2],s[3]]).concat(Object.values(LM).map(l=>[l[2],l[3]]),Object.values(STOPS).map(s=>[s[1],s[2]]));
- const ZONA=[[-95,-45,-30,33],[90,126,7,64],[-80,120,-53,-28.4],[-45,87,55,71.5],[19,45,35,46]],free=(x,z,r)=>!inRoad(x,z,4+r)&&!ZONA.some(o=>x>o[0]-r&&x<o[1]+r&&z>o[2]-r&&z<o[3]+r)&&!park(x,z)&&!fuji(x,z)&&!K.obs.some(o=>x>o[0]-r-.6&&x<o[1]+r+.6&&z>o[2]-r-.6&&z<o[3]+r+.6)&&!boxes.some(o=>x>o[0]-r&&x<o[1]+r&&z>o[2]-r-1.5&&z<o[3]+r+2.5)&&!marks.some(a=>Math.abs(x-a[0])<6+r&&z>a[1]-4&&z<a[1]+7);
+ const ZONA=[[-95,-44,-30,33],[88,131,7,64],[-80,120,-53,-28.4],[-45,87,55,71.5],[19,45,35,46]],free=(x,z,r)=>!inRoad(x,z,4+r)&&!ZONA.some(o=>x>o[0]-r&&x<o[1]+r&&z>o[2]-r&&z<o[3]+r)&&!park(x,z)&&!fuji(x,z)&&!K.obs.some(o=>x>o[0]-r-.6&&x<o[1]+r+.6&&z>o[2]-r-.6&&z<o[3]+r+.6)&&!boxes.some(o=>x>o[0]-r&&x<o[1]+r&&z>o[2]-r-1.5&&z<o[3]+r+2.5)&&!marks.some(a=>Math.abs(x-a[0])<6+r&&z>a[1]-4&&z<a[1]+7);
  let houses=0;
  for(let x=-64;x<=104;x+=4.6)for(let z=-50;z<=92;z+=4.4){const jx=x+rn()*.8-.4,jz=z+rn()*.6-.3,inside=jx>-45&&jx<87&&jz>-32&&jz<80,w=2.3+rn()*.9,d=2+rn()*.5,h=1.5+(rn()<.35?1.2:rn()*.4);
   if(!free(jx,jz,w/2))continue;if(rn()<.16){C(.14,1,'#8a5a3b',jx,.5,jz);const c=rn()<.5?'#f7a8c4':'#4f9d65';O(.8,c,jx,1.45,jz);O(.55,c,jx+.5,1.15,jz+.2);if(inside)solid(K,jx,jz,.6,.6);continue}
   if(inside&&rn()<.25)continue;house(jx,jz,w,d,h,rn()<.8?0:Math.PI);houses++;if(inside)solid(K,jx,jz,w+.2,d+.2)}
  /* trotoar: pagar semak, tiang listrik, kabel, lampu */
- ROADZ.forEach(r=>{[-3.6,3.6].forEach(o=>{for(let x=-46;x<92;x+=.9){if(ROADX.some(a=>Math.abs(x-a)<3.8))continue;B(.82,.035,.16,'#f2c94c',x,.045,r+o*.72)}});
-  for(let x=-42;x<90;x+=11){if(ROADX.some(a=>Math.abs(x-a)<4.5))continue;const z=r-3.25;C(.09,4.2,'#7b6f66',x,2.1,z);B(.12,.1,1.1,'#5b514a',x,4,z);B(.34,.4,.34,'#8d8f93',x,3.45,z);
+ ROADZ.forEach(r=>{[-3.6,3.6].forEach(o=>{for(let x=-43.6;x<87.6;x+=.9){if(ROADX.some(a=>Math.abs(x-a)<3.8))continue;B(.82,.035,.16,'#f2c94c',x,.045,r+o*.72)}});
+  for(let x=-42;x<86;x+=11){if(ROADX.some(a=>Math.abs(x-a)<4.5))continue;const z=r-3.25;C(.09,4.2,'#7b6f66',x,2.1,z);B(.12,.1,1.1,'#5b514a',x,4,z);B(.34,.4,.34,'#8d8f93',x,3.45,z);
    for(const o of[-.4,.4])B(11,.025,.025,'#2b2f3a',x+5.5,4.05,z+o);C(.06,2.6,'#4b5563',x+5.5,1.3,r+3.25);B(.5,.16,.3,'#2b2f3a',x+5.5,2.66,r+3.1);B(.36,.07,.22,'#fff2b0',x+5.5,2.56,r+3.1)}});
  /* marka 止まれ */
  {const c=document.createElement('canvas');c.width=128;c.height=256;const g=c.getContext('2d');g.fillStyle='#fff';g.font='900 74px sans-serif';g.textAlign='center';['止','ま','れ'].forEach((t,i)=>g.fillText(t,64,76+i*80));const t=new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthWrite:false});
-  ROADX.forEach(x=>ROADZ.forEach(z=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(1.5,3),t);m.rotation.x=-Math.PI/2;m.position.set(x+.9,.075,z+5.6);KG.add(m)}))}
+  ROADX.forEach(x=>ROADZ.forEach(z=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(1.5,3),t);m.rotation.x=-Math.PI/2;m.position.set(x-.95,.075,z+5.6);KG.add(m)}))}
  /* kanopi toko */
  Object.entries(SPOTS).forEach(([k,[,,x,z,,roof,w]])=>{if(['apaato','ginkou','gakkou','kouban'].includes(k))return;const n=Math.round((w-1)/.55),sw=(w-1)/n;for(let i=0;i<n;i++)put(box,i%2?'#fdf6ec':roof,x-(w-1)/2+sw*(i+.5),1.78,z+2.38,sw,.09,.8,0);B(w-1,.16,.05,roof,x,1.66,z+2.77)});
  /* mesin minuman, kotak pos, sepeda */
