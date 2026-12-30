@@ -1,8 +1,8 @@
 /* Service worker HiraKana Mastery Kayuki.
    Ganti angka VERSI kalau mau memaksa semua perangkat mengambil file baru. */
-const VERSI = 'hirakana-v38';
+const VERSI = 'hirakana-v39';
 const INTI = [
-  './', 'index.html', 'petualangan.html', 'lib/three.module.min.js', 'lib/kb-gfx.js','lib/kb-kota.js','lib/kb-karier.js','lib/kb-dunia.js','lib/kb-wilayah.js','lib/kb-tokoh.js','lib/kb-manusia.js','lib/kb-kendaraan.js','lib/kb-terbang.js','lib/kb-bola.js','lib/kb-nyata.js','lib/kb-ajak.js','lib/kb-tokyo.js','lib/kb-senja.js','lib/kb-kampus.js','lib/kb-merek.js','lib/kb-sponsor.js','lib/kb-klub.js','lib/kb-gym.js','lib/kb-taman.js','lib/kb-jalan.js','lib/kb-pombensin.js','lib/kb-lalin.js','lib/kb-parkir.js','lib/kb-komunitas.js','lib/kb-pelanggan.js','lib/kb-byouin.js','lib/kb-dalam.js','lib/kb-jalur.js','lib/kb-balap-mobil.js','lib/kb-balap-sirkuit.js','lib/kb-balap.js','lib/kb-suara.js','lib/kb-tubuh.js', 'manifest.webmanifest',
+  './', 'index.html', 'petualangan.html', 'lib/three.module.min.js', 'lib/kb-gfx.js','lib/kb-kota.js','lib/kb-karier.js','lib/kb-senmon.js','lib/kb-dunia.js','lib/kb-wilayah.js','lib/kb-tokoh.js','lib/kb-manusia.js','lib/kb-kendaraan.js','lib/kb-terbang.js','lib/kb-bola.js','lib/kb-nyata.js','lib/kb-ajak.js','lib/kb-tokyo.js','lib/kb-senja.js','lib/kb-kampus.js','lib/kb-merek.js','lib/kb-sponsor.js','lib/kb-klub.js','lib/kb-gym.js','lib/kb-taman.js','lib/kb-jalan.js','lib/kb-pombensin.js','lib/kb-lalin.js','lib/kb-parkir.js','lib/kb-komunitas.js','lib/kb-pelanggan.js','lib/kb-byouin.js','lib/kb-dalam.js','lib/kb-jalur.js','lib/kb-balap-mobil.js','lib/kb-balap-sirkuit.js','lib/kb-balap.js','lib/kb-suara.js','lib/kb-tubuh.js', 'manifest.webmanifest',
   'fonts/gothic.woff2', 'fonts/mincho.woff2', 'fonts/kyokasho.woff2', 'fonts/tangan.woff2', 'fonts/kuas.woff2',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/k3-logo.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png',
   'kayuki-sync.js'                                /* penyambung kelas online */
